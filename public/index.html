@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helena & Martin - Hochzeit</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📷</text></svg>"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 500px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(45deg, #b58c6e, #dcc2ab);
+        color: rgb(0, 0, 0);
+        padding: 30px 20px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        opacity: 0.9;
+        font-size: 16px;
+      }
+
+      .upload-section {
+        padding: 30px 20px;
+      }
+
+      .file-input-wrapper {
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .file-input {
+        display: none;
+      }
+
+      .file-input-button {
+        display: block;
+        width: 100%;
+        padding: 20px;
+        background: #f8f9fa;
+        border: 3px dashed #dee2e6;
+        border-radius: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 16px;
+        color: #6c757d;
+        margin-bottom: 15px;
+      }
+
+      .file-input-button:hover {
+        background: #e9ecef;
+        border-color: #adb5bd;
+      }
+
+      .file-input-button.active {
+        background: #e3f2fd;
+        border-color: #2196f3;
+        color: #1976d2;
+      }
+
+      .gallery-button {
+        background: #f0f8ff;
+        border-color: #4a90e2;
+      }
+
+      .gallery-button:hover {
+        background: #e6f3ff;
+        border-color: #357abd;
+      }
+
+      .camera-button {
+        background: #fff8f0;
+        border-color: #ff8c42;
+      }
+
+      .camera-button:hover {
+        background: #fff0e6;
+        border-color: #e67e22;
+      }
+
+      .upload-icon {
+        font-size: 48px;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .selected-files {
+        margin: 20px 0;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        display: none;
+      }
+
+      .selected-files h3 {
+        margin-bottom: 10px;
+        color: #495057;
+      }
+
+      .file-list {
+        list-style: none;
+      }
+
+      .file-list li {
+        padding: 5px 0;
+        color: #6c757d;
+        font-size: 14px;
+      }
+
+      .upload-button {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(45deg, #28a745, #20c997);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        margin-top: 20px;
+      }
+
+      .upload-button:hover {
+        transform: translateY(-2px);
+      }
+
+      .upload-button:disabled {
+        background: #6c757d;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .progress-container {
+        margin-top: 20px;
+        display: none;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 10px;
+        background: #e9ecef;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(45deg, #28a745, #20c997);
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      .message {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: bold;
+        display: none;
+      }
+
+      .message.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .message.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      .gallery {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #dee2e6;
+      }
+
+      .gallery h3 {
+        margin-bottom: 15px;
+        color: #495057;
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 10px;
+      }
+
+      .photo-item {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+
+      .photo-item img,
+      .photo-item video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          margin: 0;
+          border-radius: 0;
+          min-height: 100vh;
+        }
+
+        .upload-section {
+          padding: 20px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>💒 Helena & Martin 💍</h1>
+        <p>
+          Teile deine schönsten Momente mit uns!
+          <br />
+          Podziel się z nami swoimi ulubionymi momentami!
+        </p>
+      </div>
+
+      <div class="upload-section">
+        <form id="uploadForm" enctype="multipart/form-data">
+          <div class="file-input-wrapper">
+            <!-- Verstecktes Haupteingabefeld -->
+            <input
+              type="file"
+              id="photoInput"
+              name="photos"
+              class="file-input"
+              accept="image/*,video/*"
+              multiple
+              style="display: none"
+            />
+
+            <!-- Galerie Button -->
+            <input
+              type="file"
+              id="galleryInput"
+              class="file-input"
+              accept="image/*,video/*"
+              multiple
+            />
+            <label for="galleryInput" class="file-input-button gallery-button">
+              <span class="upload-icon">🖼️</span>
+              <strong>Aus Galerie wählen/Wybierz z galerii</strong><br />
+              <small
+                >Fotos & Videos aus der Galerie/Zdjęcia i filmy z galerii</small
+              >
+            </label>
+
+            <!-- Kamera Button für Fotos -->
+            <input
+              type="file"
+              id="cameraPhotoInput"
+              class="file-input"
+              accept="image/*"
+              capture="environment"
+            />
+            <label
+              for="cameraPhotoInput"
+              class="file-input-button camera-button"
+            >
+              <span class="upload-icon">📷</span>
+              <strong>Foto aufnehmen/Zrób zdjęcie</strong><br />
+              <small>Neue Fotos mit der Kamera/Nowe zdjęcia aparatem</small>
+            </label>
+
+            <!-- Kamera Button für Videos -->
+            <input
+              type="file"
+              id="cameraVideoInput"
+              class="file-input"
+              accept="video/*"
+              capture="environment"
+            />
+            <label
+              for="cameraVideoInput"
+              class="file-input-button camera-button"
+              style="background: #f0fff8; border-color: #28a745"
+            >
+              <span class="upload-icon">🎥</span>
+              <strong>Video aufnehmen/Nagrywanie wideo</strong><br />
+              <small>Neue Videos mit der Kamera/Nowe filmy aparatem</small>
+            </label>
+          </div>
+
+          <div class="selected-files" id="selectedFiles">
+            <h3>Ausgewählte Medien:</h3>
+            <ul class="file-list" id="fileList"></ul>
+          </div>
+
+          <button
+            type="submit"
+            class="upload-button"
+            id="uploadButton"
+            disabled
+          >
+            ⬆️ Medien hochladen
+            <br />
+            ⬆️ Prześlij multimedia
+          </button>
+        </form>
+
+        <div class="progress-container" id="progressContainer">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p style="text-align: center; margin-top: 10px">Uploading...</p>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <div class="gallery" id="gallery">
+          <h3>📸 Zuletzt hochgeladene/ostatnio przesłane</h3>
+          <div class="photo-grid" id="photoGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const photoInput = document.getElementById("photoInput");
+      const galleryInput = document.getElementById("galleryInput");
+      const cameraPhotoInput = document.getElementById("cameraPhotoInput");
+      const cameraVideoInput = document.getElementById("cameraVideoInput");
+      const selectedFiles = document.getElementById("selectedFiles");
+      const fileList = document.getElementById("fileList");
+      const uploadButton = document.getElementById("uploadButton");
+      const uploadForm = document.getElementById("uploadForm");
+      const progressContainer = document.getElementById("progressContainer");
+      const progressFill = document.getElementById("progressFill");
+      const message = document.getElementById("message");
+      const photoGrid = document.getElementById("photoGrid");
+
+      // Kombinierte Dateibehandlung
+      function handleFileSelection(files, source) {
+        // Dateien ins Haupt-Input übertragen
+        const dt = new DataTransfer();
+
+        // Bestehende Dateien hinzufügen
+        if (photoInput.files.length > 0) {
+          Array.from(photoInput.files).forEach((file) => dt.items.add(file));
+        }
+
+        // Neue Dateien hinzufügen
+        Array.from(files).forEach((file) => dt.items.add(file));
+        photoInput.files = dt.files;
+
+        // UI aktualisieren
+        updateFileDisplay(Array.from(photoInput.files), source);
+      }
+
+      function updateFileDisplay(files, source) {
+        if (files.length > 0) {
+          selectedFiles.style.display = "block";
+          uploadButton.disabled = false;
+
+          fileList.innerHTML = "";
+          files.forEach((file, index) => {
+            const li = document.createElement("li");
+            const isVideo = file.type.startsWith("video/");
+            const mediaType = isVideo ? "🎥" : "📷";
+            li.textContent = `${mediaType} ${index + 1}. ${file.name} (${(
+              file.size /
+              1024 /
+              1024
+            ).toFixed(2)} MB)`;
+            fileList.appendChild(li);
+          });
+        } else {
+          selectedFiles.style.display = "none";
+          uploadButton.disabled = true;
+        }
+      }
+
+      // Event Listener für alle Inputs
+      galleryInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+          handleFileSelection(this.files, "gallery");
+        }
+      });
+
+      cameraPhotoInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+          handleFileSelection(this.files, "camera-photo");
+        }
+      });
+
+      cameraVideoInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+          handleFileSelection(this.files, "camera-video");
+        }
+      });
+
+      // Upload Form Event
+      uploadForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const files = photoInput.files;
+        if (files.length === 0) return;
+
+        const formData = new FormData();
+        for (let file of files) {
+          formData.append("photos", file);
+        }
+
+        // UI während Upload
+        uploadButton.disabled = true;
+        progressContainer.style.display = "block";
+        message.style.display = "none";
+
+        try {
+          const xhr = new XMLHttpRequest();
+
+          // Progress Event
+          xhr.upload.addEventListener("progress", function (e) {
+            if (e.lengthComputable) {
+              const percentComplete = (e.loaded / e.total) * 100;
+              progressFill.style.width = percentComplete + "%";
+            }
+          });
+
+          // Success/Error Events
+          xhr.addEventListener("load", function () {
+            progressContainer.style.display = "none";
+
+            if (xhr.status === 200) {
+              const response = JSON.parse(xhr.responseText);
+              showMessage(response.message, "success");
+
+              // Form zurücksetzen
+              uploadForm.reset();
+              selectedFiles.style.display = "none";
+              uploadButton.disabled = true;
+
+              // Galerie aktualisieren
+              loadMedia();
+            } else {
+              const errorResponse = JSON.parse(xhr.responseText);
+              showMessage(
+                errorResponse.error || "Fehler beim Hochladen",
+                "error"
+              );
+            }
+
+            uploadButton.disabled = false;
+          });
+
+          xhr.addEventListener("error", function () {
+            progressContainer.style.display = "none";
+            showMessage("Netzwerk-Fehler beim Hochladen", "error");
+            uploadButton.disabled = false;
+          });
+
+          // Upload starten
+          xhr.open("POST", "/upload");
+          xhr.send(formData);
+        } catch (error) {
+          console.error("Upload error:", error);
+          progressContainer.style.display = "none";
+          showMessage("Fehler beim Hochladen", "error");
+          uploadButton.disabled = false;
+        }
+      });
+
+      function showMessage(text, type) {
+        message.textContent = text;
+        message.className = `message ${type}`;
+        message.style.display = "block";
+
+        // Nachricht nach 5 Sekunden ausblenden
+        setTimeout(() => {
+          message.style.display = "none";
+        }, 5000);
+      }
+
+      // Medien für Galerie laden
+      async function loadMedia() {
+        try {
+          const response = await fetch("/api/media");
+          const media = await response.json();
+
+          photoGrid.innerHTML = "";
+
+          // Nur die letzten 12 Medien anzeigen
+          media.slice(0, 12).forEach((item) => {
+            const mediaItem = document.createElement("div");
+            mediaItem.className = "photo-item";
+
+            if (item.type === "video") {
+              // Video Element erstellen
+              const video = document.createElement("video");
+              video.src = `/uploads/${item.filename}`;
+              video.alt = "Hochgeladenes Video";
+              video.controls = true;
+              video.muted = true;
+              video.loading = "lazy";
+
+              mediaItem.appendChild(video);
+            } else {
+              // Bild Element erstellen
+              const img = document.createElement("img");
+              img.src = `/uploads/${item.filename}`;
+              img.alt = "Hochgeladenes Foto";
+              img.loading = "lazy";
+
+              mediaItem.appendChild(img);
+            }
+
+            photoGrid.appendChild(mediaItem);
+          });
+        } catch (error) {
+          console.error("Fehler beim Laden der Medien:", error);
+        }
+      }
+
+      // Medien beim Seitenload laden
+      loadMedia();
+
+      // Drag & Drop Support
+      function setupDragAndDrop(element) {
+        element.addEventListener("dragover", function (e) {
+          e.preventDefault();
+          this.classList.add("active");
+        });
+
+        element.addEventListener("dragleave", function (e) {
+          e.preventDefault();
+          this.classList.remove("active");
+        });
+
+        element.addEventListener("drop", function (e) {
+          e.preventDefault();
+          this.classList.remove("active");
+
+          const files = Array.from(e.dataTransfer.files).filter(
+            (file) =>
+              file.type.startsWith("image/") || file.type.startsWith("video/")
+          );
+
+          if (files.length > 0) {
+            handleFileSelection(files, "drag-drop");
+          }
+        });
+      }
+
+      // Drag & Drop für alle Buttons aktivieren
+      const galleryButton = document.querySelector(".gallery-button");
+      const cameraButtons = document.querySelectorAll(".camera-button");
+
+      setupDragAndDrop(galleryButton);
+      cameraButtons.forEach((button) => setupDragAndDrop(button));
+    </script>
+  </body>
+</html>
