@@ -23,25 +23,33 @@
 
 ---
 
-## 🏆 Option 2: Heroku - Dauerhaft online
+## 🏆 Option 2: Railway - Dauerhaft online (EMPFOHLEN)
 
-### Schritt-für-Schritt:
+### Warum Railway statt Heroku?
+- ✅ **Keine Zahlungsdaten** nötig (Heroku braucht Kreditkarte)
+- ✅ **Einfacher Setup** - nur GitHub verbinden
+- ✅ **Permanente URL** - ändert sich nie
+- ✅ **500 Stunden/Monat** kostenlos
 
-1. **Konto erstellen:** [heroku.com](https://heroku.com) (kostenlos)
-2. **Heroku CLI installieren:** [CLI Download](https://devcenter.heroku.com/articles/heroku-cli)
-3. **Terminal öffnen** in diesem Ordner
-4. **Befehle ausführen:**
+### Schritt-für-Schritt (5 Minuten):
+
+1. **GitHub hochladen:** 
    ```bash
-   git init
-   git add .
-   git commit -m "Helena & Martin Foto Upload"
-   heroku login
-   heroku create helena-martin-hochzeit
-   git push heroku main
-   heroku open
+   # Falls noch nicht gemacht:
+   git remote add origin https://github.com/IhrUsername/helena-martin-fotos.git
+   git push -u origin main
    ```
 
-**Ergebnis:** Permanent verfügbar unter `https://helena-martin-hochzeit.herokuapp.com`
+2. **Railway Account:** [railway.app](https://railway.app) → "Login with GitHub"
+
+3. **Deploy:** "Deploy from GitHub repo" → Ihr Repository auswählen
+
+4. **Fertig!** URL wie: `https://helena-martin-hochzeit.up.railway.app`
+
+### Alternative: Render.com (gleich einfach)
+- [render.com](https://render.com) → "New Web Service" → GitHub verbinden
+
+**Ergebnis:** Permanent verfügbar, ändert sich NIE!
 
 ---
 
