@@ -29,7 +29,7 @@ const storage = multer.diskStorage({
 const upload = multer({ 
     storage: storage,
     limits: {
-        fileSize: 200 * 1024 * 1024 // 200MB Limit für Videos
+        fileSize: 500 * 1024 * 1024 // 500MB Limit für Videos
     },
     fileFilter: (req, file, cb) => {
         // Bilder und Videos erlauben
