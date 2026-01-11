@@ -29,7 +29,7 @@ const storage = multer.diskStorage({
 const upload = multer({ 
     storage: storage,
     limits: {
-        fileSize: 200 * 1024 * 1024 // 200MB Limit für Videos
+        fileSize: 2 * 1024 * 1024 * 1024 // 2GB Limit für Videos
     },
     fileFilter: (req, file, cb) => {
         // Bilder und Videos erlauben
@@ -118,7 +118,7 @@ app.use((req, res) => {
 });
 
 // Server starten
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
     console.log(`✅ Server läuft auf Port ${PORT}`);
     
     // Lokale IP-Adresse finden
@@ -149,5 +149,7 @@ app.listen(PORT, () => {
         }
     });
 });
+
+server.timeout = 1800000; // 30 minutes timeout for large uploads
 
 module.exports = app;
