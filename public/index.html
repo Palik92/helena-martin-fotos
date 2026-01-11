@@ -329,32 +329,16 @@
             <ul class="file-list" id="fileList"></ul>
           </div>
 
-          <div style="display: flex; gap: 10px; margin-top: 20px">
-            <button
-              type="submit"
-              class="upload-button"
-              id="uploadButton"
-              disabled
-              style="flex-grow: 1"
-            >
-              ⬆️ Medien hochladen
-              <br />
-              ⬆️ Prześlij multimedia
-            </button>
-            <button
-              type="button"
-              class="upload-button"
-              id="clearButton"
-              style="
-                flex-grow: 1;
-                background: linear-gradient(45deg, #dc3545, #ff6b6b);
-              "
-            >
-              🗑️ Auswahl löschen
-              <br />
-              🗑️ Wyczyść zaznaczenie
-            </button>
-          </div>
+          <button
+            type="submit"
+            class="upload-button"
+            id="uploadButton"
+            disabled
+          >
+            ⬆️ Medien hochladen
+            <br />
+            ⬆️ Prześlij multimedia
+          </button>
         </form>
 
         <div class="progress-container" id="progressContainer">
@@ -386,16 +370,6 @@
       const progressFill = document.getElementById("progressFill");
       const message = document.getElementById("message");
       const photoGrid = document.getElementById("photoGrid");
-      const clearButton = document.getElementById("clearButton");
-
-      // Funktion zum Zurücksetzen der Auswahl
-      function clearSelection() {
-        const dt = new DataTransfer();
-        photoInput.files = dt.files;
-        updateFileDisplay([]);
-      }
-
-      clearButton.addEventListener("click", clearSelection);
 
       // Kombinierte Dateibehandlung
       function handleFileSelection(files, source) {
